@@ -9,6 +9,12 @@ Before editing files for a substantial task:
 - Multiple matches: prefer the most specific local skill for the package or concern you are changing; load additional skills only when the task spans multiple packages or concerns.
 <!-- intent-skills:end -->
 
+## Workflow Rules
+
+Before marking any meaningful update as complete:
+1. Run `npx tsc --noEmit` from the workspace root to verify that no TypeScript errors were introduced.
+2. Once the type check passes, update `context/progress-tracker.md` to reflect the latest state of the project, including completed tasks, in-progress items, and any decisions made.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know

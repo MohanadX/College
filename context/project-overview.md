@@ -48,7 +48,7 @@ Target users: High school graduates and undergraduate applicants researching col
 - College Listing page with search, filters (location, fees, rating), and pagination
 - College Detail page (`/colleges/[slug]`) with full sections
 - Compare page for 2–3 colleges
-- API routes backed by Prisma + PostgreSQL
+- API routes backed by Prisma + PostgreSQL (using the pg driver adapter)
 - Seed data (realistic mock colleges)
 - Fully responsive UI with TailwindCSS
 

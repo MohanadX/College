@@ -11,3 +11,71 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model College {
+  id           String     @id @default(cuid())
+  slug         String     @unique
+  name         String
+  location     String     // Human label: "Mumbai, Maharashtra"
+  city         String
+  state        String
+  country      String     @default("India")
+  type         String     // "public" | "private"
+  fees         Int        // Single annual fees figure in INR
+  rating       Float      // Denormalized avg (0–5)
+  reviewCount  Int        @default(0) // Denormalized count
+  established  Int?
+  description  String
+  imageUrl     String?
+  website      String?
+  courses      Course[]
+  placement    Placement?
+  reviews      Review[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([state])
+  @@index([type])
+  @@index([rating])
+  @@index([fees])
+}
+
+model Course {
+  id          String  @id @default(cuid())
+  collegeId   String
+  name        String  // e.g. "B.Tech Computer Science"
+  level       String  // "UG" | "PG" | "PhD" | "Diploma"
+  duration    String  // e.g. "4 years"
+  fees        Int     // Annual fees for this specific course in INR
+  seats       Int?
+  eligibility String?
+  college     College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+}
+
+model Placement {
+  id              String  @id @default(cuid())
+  collegeId       String  @unique
+  avgPackage      Int     // Full rupees: 2500000 = ₹25 LPA
+  highestPackage  Int
+  medianPackage   Int
+  placementRate   Float   // Percentage 0–100
+  year            Int     // Academic year this data represents
+  topRecruiters   String  // JSON string: ["Google","Microsoft"]
+  college         College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  collegeId   String
+  authorName  String   // Plain string — no auth in MVP
+  rating      Float    // 1–5
+  title       String
+  body        String
+  batch       String?  // e.g. "2022–2026"
+  createdAt   DateTime @default(now())
+  college     College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+
+  @@index([collegeId])
+}
