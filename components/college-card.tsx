@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Building2, IndianRupee, MapPin, Star, TrendingUp } from "lucide-react";
 import type { CollegeListItem } from "@/lib/colleges";
 import { formatFees, formatPackage } from "@/lib/colleges";
+import { CompareCheckbox } from "@/components/compare-checkbox";
 
 type CollegeCardProps = {
   college: CollegeListItem;
@@ -10,7 +11,10 @@ type CollegeCardProps = {
 
 export function CollegeCard({ college }: CollegeCardProps) {
   return (
-    <article className="group overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-raised)]">
+    <article className="group relative overflow-hidden rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-raised)]">
+      <div className="absolute right-3 top-3 z-10">
+        <CompareCheckbox collegeId={college.id} collegeName={college.name} />
+      </div>
       <Link
         href={`/colleges/${college.slug}`}
         className="grid h-full grid-cols-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] sm:grid-cols-[180px_1fr] lg:grid-cols-1"

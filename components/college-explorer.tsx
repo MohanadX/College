@@ -15,12 +15,14 @@ import {
   useQuery,
   keepPreviousData,
 } from "@tanstack/react-query";
-import { SlidersHorizontal, Search } from "lucide-react";
+import { GitCompare, SlidersHorizontal, Search } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { CollegeListResponse, CollegeSearchParams } from "@/lib/colleges";
 import { fetchColleges, toCollegeSearchParams } from "@/lib/colleges";
 import { CollegeCard, CollegeCardSkeleton } from "@/components/college-card";
 import { GoUpButton } from "@/components/go-up-button";
+import { useCompareList } from "@/hooks/useCompareList";
 import { debounce } from "@/lib/utils";
 
 type ViewMode = "pages" | "infinite";
@@ -479,6 +481,41 @@ function FilterPanel({
         className="h-10 w-full rounded-md border border-[var(--border-default)] text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]">
         Clear filters
       </button>
+
+      <ComparePanelAction />
+    </div>
+  );
+}
+
+function ComparePanelAction() {
+  const { selectedIds } = useCompareList();
+  const canCompare = selectedIds.length >= 2;
+
+  return (
+    <div
+      className="space-y-2 border-t border-[var(--border-default)] pt-5"
+      suppressHydrationWarning>
+      <Link
+      suppressHydrationWarning
+        href="/compare"
+        aria-disabled={!canCompare}
+        tabIndex={!canCompare ? -1 : undefined}
+        onClick={(e) => {
+          if (!canCompare) e.preventDefault();
+        }}
+        className={`inline-flex h-10 w-full items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] ${
+          canCompare
+            ? "bg-[var(--accent-primary)] text-[var(--bg-base)] hover:bg-[var(--accent-hover)]"
+            : "cursor-not-allowed border border-[var(--border-default)] text-[var(--text-muted)] pointer-events-none"
+        }`}>
+        <GitCompare aria-hidden="true" className="h-4 w-4" />
+        Compare colleges
+      </Link>
+
+      <p className="text-xs leading-5 text-[var(--text-muted)]">
+        Select 2 or 3 colleges to review fees, ratings, and placement rates side
+        by side.
+      </p>
     </div>
   );
 }

@@ -40,10 +40,13 @@ college detail feature.
 - [x] Ran `npx tsc --noEmit` successfully after resolving the current issue queue
 - [x] Fixed `SERVER_URL=localhost:3000` handling by normalizing bare host values to `http://localhost:3000` before constructing server-side fetch URLs
 - [x] Ran `npx tsc --noEmit` successfully after the `SERVER_URL` normalization fix
+- [x] Resolved compare issue queue: moved compare-list persistence to `useSyncExternalStore` and made the compare loading skeleton match the real table layout
+- [x] Ran `npx tsc --noEmit` successfully after the compare fixes
 
 ## In Progress
 
 - [ ] Browser smoke test the listing flow against the active local database
+- [ ] Browser smoke test the compare selection and table loading flow
 - [ ] Initialize shadcn/ui when `ui.shadcn.com` is reachable from the environment
 
 ## Next Up

@@ -31,6 +31,25 @@ export const CollegeQuerySchema = z
     sort: z
       .enum(["rating", "fees-low", "fees-high", "newest"])
       .default("rating"),
+    ids: z
+      .string()
+      .trim()
+      .optional()
+      .transform((value) => {
+        if (!value) return undefined;
+
+        return Array.from(
+          new Set(
+            value
+              .split(",")
+              .map((id) => id.trim())
+              .filter(Boolean),
+          ),
+        );
+      })
+      .refine((ids) => ids === undefined || ids.length <= 3, {
+        message: "ids must include no more than 3 college IDs",
+      }),
     featured: z
       .enum(["true", "false"])
       .optional()
