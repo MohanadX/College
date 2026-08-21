@@ -121,9 +121,11 @@ function buildCollegeWhere(query: CollegeQuery): Prisma.CollegeWhereInput {
 function buildCollegeOrderBy(
   sort: CollegeQuery["sort"],
 ): Prisma.CollegeOrderByWithRelationInput[] {
-  if (sort === "fees-low") return [{ fees: "asc" }, { rating: "desc" }];
-  if (sort === "fees-high") return [{ fees: "desc" }, { rating: "desc" }];
-  if (sort === "newest") return [{ createdAt: "desc" }];
+  if (sort === "fees-low")
+    return [{ fees: "asc" }, { rating: "desc" }, { id: "asc" }];
+  if (sort === "fees-high")
+    return [{ fees: "desc" }, { rating: "desc" }, { id: "asc" }];
+  if (sort === "newest") return [{ createdAt: "desc" }, { id: "asc" }];
 
-  return [{ rating: "desc" }, { reviewCount: "desc" }];
+  return [{ rating: "desc" }, { reviewCount: "desc" }, { id: "asc" }];
 }

@@ -7,16 +7,9 @@ import { debounce } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import Image from "next/image";
+import type { CollegeListResponse } from "@/lib/colleges";
 
-interface CollegeResult {
-  id: string;
-  slug: string;
-  name: string;
-  location: string;
-  city: string;
-  state: string;
-  imageUrl: string | null;
-}
+type CollegeSearchResult = CollegeListResponse["data"][number];
 
 export function HomeSearch() {
   const router = useRouter();
@@ -59,10 +52,21 @@ export function HomeSearch() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const { data, isFetching } = useQuery({
+  const { data, error, isFetching, refetch } = useQuery({
     queryKey: ["searchColleges", debouncedQuery],
-    queryFn: async ({ signal }): Promise<{ data: CollegeResult[] }> => {
-      if (!debouncedQuery.trim()) return { data: [] };
+    queryFn: async ({ signal }): Promise<CollegeListResponse> => {
+      if (!debouncedQuery.trim()) {
+        return {
+          data: [],
+          meta: {
+            total: 0,
+            page: 1,
+            limit: 5,
+            totalPages: 1,
+            hasNextPage: false,
+          },
+        };
+      }
       const params = new URLSearchParams();
       params.set("q", debouncedQuery.trim()); // all fields search
       params.set("limit", "5");
@@ -70,7 +74,7 @@ export function HomeSearch() {
         signal,
       });
       if (!res.ok) throw new Error("Failed to fetch colleges");
-      const result = await res.json(); // `any` implicitly casted to the function's return type
+      const result = (await res.json()) as CollegeListResponse;
       return result;
     },
     enabled: debouncedQuery.trim().length > 0,
@@ -123,9 +127,19 @@ export function HomeSearch() {
               <Loader2 className="h-5 w-5 animate-spin mr-2" />
               <span>Searching...</span>
             </div>
+          ) : error ? (
+            <div className="flex flex-col items-center gap-3 p-4 text-center text-sm text-[var(--text-muted)]">
+              <span>Unable to search colleges right now.</span>
+              <button
+                type="button"
+                onClick={() => refetch()}
+                className="inline-flex h-9 items-center justify-center rounded-md border border-[var(--border-default)] px-3 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]">
+                Retry
+              </button>
+            </div>
           ) : colleges.length > 0 ? (
             <ul className="flex flex-col">
-              {colleges.map((college: CollegeResult) => (
+              {colleges.map((college: CollegeSearchResult) => (
                 <li key={college.id}>
                   <Link
                     href={`/colleges/${college.slug}`}

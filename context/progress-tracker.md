@@ -36,6 +36,10 @@ college detail feature.
 - [x] Fixed React compiler ref-access warning by creating the debounced explorer search callback inside an effect instead of during render
 - [x] Added a floating go-up button to the `/colleges` explorer that appears after scrolling down and smoothly returns users to the top
 - [x] Configured React Query Devtools in `providers.tsx`
+- [x] Resolved current issue queue: improved muted-text contrast, added stable college sort tie-breakers, aligned home search typing/error retry behavior with shared API contracts, switched server-side college fetches to trusted `SERVER_URL`, and treated empty numeric query params as absent
+- [x] Ran `npx tsc --noEmit` successfully after resolving the current issue queue
+- [x] Fixed `SERVER_URL=localhost:3000` handling by normalizing bare host values to `http://localhost:3000` before constructing server-side fetch URLs
+- [x] Ran `npx tsc --noEmit` successfully after the `SERVER_URL` normalization fix
 
 ## In Progress
 

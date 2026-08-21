@@ -1,4 +1,3 @@
-import { headers } from "next/headers";
 import type { CollegeListResponse, CollegeSearchParams } from "@/lib/colleges";
 import { toCollegeSearchParams } from "@/lib/colleges";
 
@@ -6,13 +5,18 @@ type ServerCollegeSearchParams = CollegeSearchParams & {
   featured?: boolean;
 };
 
-async function getBaseUrl() {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("host") ?? "localhost:3000";
-  const protocol = requestHeaders.get("x-forwarded-proto") ?? "http";
+function getBaseUrl() {
+  const serverUrl = process.env.SERVER_URL?.trim();
 
-  console.log("Protocol and Host: ", `${protocol}://${host}`);
-  return `${protocol}://${host}`;
+  if (!serverUrl) {
+    throw new Error("SERVER_URL is not set");
+  }
+
+  const normalizedUrl = /^[a-z][a-z\d+.-]*:\/\//i.test(serverUrl)
+    ? serverUrl
+    : `http://${serverUrl}`;
+
+  return new URL(normalizedUrl).origin;
 }
 
 export async function fetchCollegesFromApi(
@@ -25,7 +29,7 @@ export async function fetchCollegesFromApi(
     params.set("featured", String(input.featured));
   }
 
-  const url = new URL(`/api/colleges?${params.toString()}`, await getBaseUrl());
+  const url = new URL(`/api/colleges?${params.toString()}`, getBaseUrl());
   const response = await fetch(url, { cache });
 
   if (!response.ok) {

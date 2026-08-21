@@ -1,15 +1,33 @@
 import { z } from "zod";
 
+const emptyStringToUndefined = (value: unknown) =>
+  value === "" ? undefined : value;
+
 export const CollegeQuerySchema = z
   .object({
     q: z.string().trim().optional(),
     location: z.string().trim().optional(),
     type: z.enum(["public", "private"]).optional(),
-    minFees: z.coerce.number().int().min(0).optional(),
-    maxFees: z.coerce.number().int().min(0).optional(),
-    minRating: z.coerce.number().min(0).max(5).optional(),
-    page: z.coerce.number().int().min(1).default(1),
-    limit: z.coerce.number().int().min(1).max(50).default(12),
+    minFees: z.preprocess(
+      emptyStringToUndefined,
+      z.coerce.number().int().min(0).optional(),
+    ),
+    maxFees: z.preprocess(
+      emptyStringToUndefined,
+      z.coerce.number().int().min(0).optional(),
+    ),
+    minRating: z.preprocess(
+      emptyStringToUndefined,
+      z.coerce.number().min(0).max(5).optional(),
+    ),
+    page: z.preprocess(
+      emptyStringToUndefined,
+      z.coerce.number().int().min(1).default(1),
+    ),
+    limit: z.preprocess(
+      emptyStringToUndefined,
+      z.coerce.number().int().min(1).max(50).default(12),
+    ),
     sort: z
       .enum(["rating", "fees-low", "fees-high", "newest"])
       .default("rating"),
