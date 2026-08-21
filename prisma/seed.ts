@@ -22,7 +22,7 @@ async function main() {
       established: 1958,
       description:
         "IIT Bombay is an institute of national importance and is widely recognized as the leader in the field of engineering education and research.",
-      imageUrl: "https://picsum.photos/seed/iitb/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80",
       website: "https://www.iitb.ac.in",
     },
     {
@@ -38,7 +38,7 @@ async function main() {
       established: 1961,
       description:
         "IIT Delhi is a public technical and research university located in Hauz Khas in South Delhi, Delhi, India.",
-      imageUrl: "https://picsum.photos/seed/iitd/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=800&q=80",
       website: "https://home.iitd.ac.in",
     },
     {
@@ -54,7 +54,7 @@ async function main() {
       established: 1964,
       description:
         "BITS Pilani is a private deemed university in Pilani, India. It focuses primarily on higher education and research in engineering and sciences.",
-      imageUrl: "https://picsum.photos/seed/bits/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?w=800&q=80",
       website: "https://www.bits-pilani.ac.in",
     },
     {
@@ -70,7 +70,7 @@ async function main() {
       established: 1964,
       description:
         "NIT Trichy is a public technical and research university near the city of Tiruchirappalli in Tamil Nadu, India.",
-      imageUrl: "https://picsum.photos/seed/nitt/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1576495199011-eb94736d05d6?w=800&q=80",
       website: "https://www.nitt.edu",
     },
     {
@@ -86,7 +86,7 @@ async function main() {
       established: 1961,
       description:
         "IIM Ahmedabad is a business school located in Ahmedabad, Gujarat, India. The school has been accorded the status of an Institute of National Importance.",
-      imageUrl: "https://picsum.photos/seed/iima/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80",
       website: "https://www.iima.ac.in",
     },
     {
@@ -102,7 +102,7 @@ async function main() {
       established: 1973,
       description:
         "IIM Bangalore is a public business school and Institute of National Importance located in Bangalore, India.",
-      imageUrl: "https://picsum.photos/seed/iimb/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80",
       website: "https://www.iimb.ac.in",
     },
     {
@@ -118,7 +118,7 @@ async function main() {
       established: 1984,
       description:
         "VIT is a private research deemed university located in Katpadi in Vellore, India.",
-      imageUrl: "https://picsum.photos/seed/vit/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=800&q=80",
       website: "https://vit.ac.in",
     },
     {
@@ -134,7 +134,7 @@ async function main() {
       established: 1985,
       description:
         "SRM Institute of Science and Technology is a top-ranking deemed-to-be university located in Kattankulathur, Chennai.",
-      imageUrl: "https://picsum.photos/seed/srm/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=800&q=80",
       website: "https://www.srmist.edu.in",
     },
     {
@@ -150,7 +150,7 @@ async function main() {
       established: 1953,
       description:
         "MAHE is a private deemed university located in Manipal, India. It also has campuses in Mangaluru, Bengaluru, Jamshedpur, Malacca, and Dubai.",
-      imageUrl: "https://picsum.photos/seed/manipal/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=80",
       website: "https://manipal.edu",
     },
     {
@@ -166,7 +166,7 @@ async function main() {
       established: 1959,
       description:
         "IIT Madras is a public technical and research university located in Chennai, Tamil Nadu. It is globally recognized for excellence in technical education.",
-      imageUrl: "https://picsum.photos/seed/iitm/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=800&q=80",
       website: "https://www.iitm.ac.in",
     },
     {
@@ -182,7 +182,7 @@ async function main() {
       established: 1959,
       description:
         "IIT Kanpur is a public technical and research university located in Kanpur, Uttar Pradesh. It was one of the first Indian Institutes of Technology to be established.",
-      imageUrl: "https://picsum.photos/seed/iitk/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1593643946890-b5b85ade6451?w=800&q=80",
       website: "https://www.iitk.ac.in",
     },
     {
@@ -198,7 +198,7 @@ async function main() {
       established: 1951,
       description:
         "IIT Kharagpur is a public institution established by the government of India. It was the first of the IITs to be established.",
-      imageUrl: "https://picsum.photos/seed/iitkgp/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80",
       website: "https://www.iitkgp.ac.in",
     },
     {
@@ -214,7 +214,7 @@ async function main() {
       established: 1960,
       description:
         "NITK Surathkal is a public technical university located in Surathkal, Karnataka. It is one of the premier engineering institutes in India.",
-      imageUrl: "https://picsum.photos/seed/nitk/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1568792923760-d70635a89fdc?w=800&q=80",
       website: "https://www.nitk.ac.in",
     },
     {
@@ -230,7 +230,7 @@ async function main() {
       established: 1959,
       description:
         "NIT Warangal is a public technical and research university located in Warangal, Telangana. It is recognized as an Institute of National Importance.",
-      imageUrl: "https://picsum.photos/seed/nitw/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?w=800&q=80",
       website: "https://www.nitw.ac.in",
     },
     {
@@ -246,7 +246,7 @@ async function main() {
       established: 1998,
       description:
         "IIIT Hyderabad is an autonomous university, founded as a not-for-profit public private partnership institution.",
-      imageUrl: "https://picsum.photos/seed/iiith/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&q=80",
       website: "https://www.iiit.ac.in",
     },
     {
@@ -262,7 +262,7 @@ async function main() {
       established: 1941,
       description:
         "DTU is a state university located in New Delhi, India. It is one of the oldest engineering colleges in India.",
-      imageUrl: "https://picsum.photos/seed/dtu/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80&sat=-50",
       website: "https://www.dtu.ac.in",
     },
     {
@@ -278,7 +278,7 @@ async function main() {
       established: 1983,
       description:
         "NSUT is a state university located in Dwarka, New Delhi. It is an engineering college established by the Government of NCT of Delhi.",
-      imageUrl: "https://picsum.photos/seed/nsut/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80",
       website: "https://www.nsut.ac.in",
     },
     {
@@ -294,7 +294,7 @@ async function main() {
       established: 1955,
       description:
         "Jadavpur University is a public technical and research university located in Kolkata, West Bengal.",
-      imageUrl: "https://picsum.photos/seed/ju/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1519452575417-564c1401ecc0?w=800&q=80",
       website: "https://jadavpuruniversity.in",
     },
     {
@@ -310,7 +310,7 @@ async function main() {
       established: 1978,
       description:
         "Anna University is a state technical university in Tamil Nadu, India. The main campus is situated in Guindy, Chennai.",
-      imageUrl: "https://picsum.photos/seed/anna/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=800&q=80",
       website: "https://www.annauniv.edu",
     },
     {
@@ -326,7 +326,7 @@ async function main() {
       established: 1956,
       description:
         "TIET is a private deemed-to-be-university located in Patiala, India. It was founded by Karam Chand Thapar.",
-      imageUrl: "https://picsum.photos/seed/thapar/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
       website: "https://www.thapar.edu",
     },
     {
@@ -342,7 +342,7 @@ async function main() {
       established: 1961,
       description:
         "IIM Calcutta is a public business school located in Joka, Kolkata, West Bengal, India. It was the first IIM to be established.",
-      imageUrl: "https://picsum.photos/seed/iimc/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=800&q=80&sat=20",
       website: "https://www.iimcal.ac.in",
     },
     {
@@ -358,7 +358,7 @@ async function main() {
       established: 1949,
       description:
         "XLRI is a private business school run by the Society of Jesus (Jesuits) in Jamshedpur, Jharkhand, India.",
-      imageUrl: "https://picsum.photos/seed/xlri/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=800&q=80&sat=10",
       website: "https://www.xlri.ac.in",
     },
     {
@@ -374,7 +374,7 @@ async function main() {
       established: 1954,
       description:
         "FMS Delhi is a premier business school located in New Delhi. It is affiliated with the University of Delhi.",
-      imageUrl: "https://picsum.photos/seed/fms/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=800&q=80&sat=10",
       website: "https://fms.edu",
     },
     {
@@ -390,7 +390,7 @@ async function main() {
       established: 1981,
       description:
         "SPJIMR is a premier management institute located in Mumbai, India. It is a constituent of the Bharatiya Vidya Bhavan.",
-      imageUrl: "https://picsum.photos/seed/spjimr/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80&sat=10",
       website: "https://www.spjimr.org",
     },
     {
@@ -406,7 +406,7 @@ async function main() {
       established: 1973,
       description:
         "MDI Gurgaon is a private business school in India. It was established by the Industrial Finance Corporation of India.",
-      imageUrl: "https://picsum.photos/seed/mdi/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1576495199011-eb94736d05d6?w=800&q=80&sat=10",
       website: "https://www.mdi.ac.in",
     },
     {
@@ -422,7 +422,7 @@ async function main() {
       established: 1978,
       description:
         "SIBM Pune is a premier B-school of India recognized for its excellence in academics, high quality management programme.",
-      imageUrl: "https://picsum.photos/seed/sibm/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=80&sat=10",
       website: "https://www.sibm.edu",
     },
     {
@@ -438,7 +438,7 @@ async function main() {
       established: 1981,
       description:
         "NMIMS is a private deemed university located in Mumbai. It has campuses across multiple cities in India.",
-      imageUrl: "https://picsum.photos/seed/nmims/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80&sat=10",
       website: "https://www.nmims.edu",
     },
     {
@@ -454,7 +454,7 @@ async function main() {
       established: 1986,
       description:
         "NIFT Delhi is a fashion institute in New Delhi, India. It was set up under the aegis of the Ministry of Textiles.",
-      imageUrl: "https://picsum.photos/seed/niftd/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=800&q=80",
       website: "https://www.nift.ac.in/delhi",
     },
     {
@@ -470,7 +470,7 @@ async function main() {
       established: 1961,
       description:
         "NID Ahmedabad is an internationally acclaimed as one of the finest educational and research institutions for Industrial, Communication, Textile and IT Integrated (Experiential) Design.",
-      imageUrl: "https://picsum.photos/seed/nida/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1545042746-ec9e2d2aece5?w=800&q=80",
       website: "https://www.nid.edu",
     },
     {
@@ -486,7 +486,7 @@ async function main() {
       established: 1986,
       description:
         "NLSIU is a public law school and a National Law University located in Bangalore, India. It was the first National Law University to be established in India.",
-      imageUrl: "https://picsum.photos/seed/nlsiu/800/600",
+      imageUrl: "https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=800&q=80",
       website: "https://www.nls.ac.in",
     },
   ];
