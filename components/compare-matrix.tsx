@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AlertCircle, ArrowLeft, Trash2 } from "lucide-react";
+import { AlertCircle, ArrowLeft, RefreshCw, Trash2 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import {
   fetchCollegesByIds,
@@ -72,12 +72,17 @@ export function CompareMatrix() {
     );
   }
 
-  if (!canCompare) {
-    return <CompareError />;
+  if (query.isError) {
+    return (
+      <CompareRetrievalError
+        isRetrying={query.isFetching}
+        onRetry={() => void query.refetch()}
+      />
+    );
   }
 
-  if (query.isError || !hasValidSelection) {
-    return <CompareError />;
+  if (!canCompare || !hasValidSelection) {
+    return <CompareInvalidSelection onClearAll={clearAll} />;
   }
 
   return (
@@ -207,7 +212,46 @@ function CompareMatrixSkeleton({ columnCount }: { columnCount: number }) {
   );
 }
 
-function CompareError() {
+function CompareRetrievalError({
+  isRetrying,
+  onRetry,
+}: {
+  isRetrying: boolean;
+  onRetry: () => void;
+}) {
+  return (
+    <div className="mx-auto max-w-2xl rounded-lg border border-[var(--state-error)] bg-[color-mix(in_srgb,var(--state-error)_12%,transparent)] p-6">
+      <div className="flex gap-3">
+        <AlertCircle
+          aria-hidden="true"
+          className="mt-0.5 h-5 w-5 shrink-0 text-[var(--state-error)]"
+        />
+        <div>
+          <h1 className="text-lg font-semibold text-[var(--text-primary)]">
+            Could not load comparison details
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
+            The selected colleges could not be retrieved. Retry the request to
+            load the comparison table again.
+          </p>
+          <button
+            type="button"
+            onClick={onRetry}
+            disabled={isRetrying}
+            className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-[var(--accent-primary)] px-4 text-sm font-semibold text-[var(--bg-base)] transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:cursor-not-allowed disabled:opacity-70">
+            <RefreshCw
+              aria-hidden="true"
+              className={`h-4 w-4 ${isRetrying ? "animate-spin" : ""}`}
+            />
+            {isRetrying ? "Retrying" : "Retry"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CompareInvalidSelection({ onClearAll }: { onClearAll: () => void }) {
   return (
     <div className="mx-auto max-w-2xl rounded-lg border border-[var(--state-error)] bg-[color-mix(in_srgb,var(--state-error)_12%,transparent)] p-6">
       <div className="flex gap-3">
@@ -223,12 +267,21 @@ function CompareError() {
             Choose at least two colleges from the listing page, then return here
             to compare fees, ratings, and placement rates.
           </p>
-          <Link
-            href="/colleges"
-            className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-[var(--accent-primary)] px-4 text-sm font-semibold text-[var(--bg-base)] transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]">
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-            Back to colleges
-          </Link>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={onClearAll}
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[var(--border-default)] px-4 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--state-error)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]">
+              <Trash2 aria-hidden="true" className="h-4 w-4" />
+              Clear comparison
+            </button>
+            <Link
+              href="/colleges"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-[var(--accent-primary)] px-4 text-sm font-semibold text-[var(--bg-base)] transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]">
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+              Back to colleges
+            </Link>
+          </div>
         </div>
       </div>
     </div>

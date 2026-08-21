@@ -17,7 +17,7 @@ export function CompareCheckbox({
   const isDisabled = !isSelected && selectedIds.length >= maxSelectedIds;
 
   return (
-    <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[var(--border-default)] bg-[color-mix(in_srgb,var(--bg-base)_90%,transparent)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-sm transition-colors hover:border-[var(--accent-primary)]">
+    <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[var(--border-default)] bg-[color-mix(in_srgb,var(--bg-base)_90%,transparent)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-sm transition-colors hover:border-[var(--accent-primary)] focus-within:ring-2 focus-within:ring-[var(--border-focus)]">
       <span className="relative grid h-4 w-4 place-items-center rounded border border-[var(--border-default)] bg-[var(--bg-base)]">
         <input
           type="checkbox"
@@ -36,4 +36,3 @@ export function CompareCheckbox({
     </label>
   );
 }
-
