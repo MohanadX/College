@@ -1,7 +1,9 @@
 <!-- intent-skills:start -->
+
 ## Skill Loading
 
 Before editing files for a substantial task:
+
 - Run `npx @tanstack/intent@latest list` from the workspace root to see available local skills.
 - If a listed skill matches the task, run `npx @tanstack/intent@latest load <package>#<skill>` before changing files.
 - Use the loaded `SKILL.md` guidance while making the change.
@@ -12,6 +14,7 @@ Before editing files for a substantial task:
 ## Workflow Rules
 
 Before marking any meaningful update as complete:
+
 1. Run `npx tsc --noEmit` from the workspace root to verify that no TypeScript errors were introduced.
 2. Once the type check passes, update `context/progress-tracker.md` to reflect the latest state of the project, including completed tasks, in-progress items, and any decisions made.
 

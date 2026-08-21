@@ -4,16 +4,12 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-**Database Design** (complete) → next: Prisma schema + migration + seed
+**Feature 1: Listing and Search** (implemented) -> next: detail page
 
 ## Current Goal
 
-Write the Prisma schema, run the first migration, and seed the database:
-1. Write `prisma/schema.prisma` from the confirmed data model in `architecture.md`
-2. Set up `DATABASE_URL` in `.env` (Prisma Postgres)
-3. Run `npx prisma migrate dev --name init`
-4. Write `prisma/seed.ts` with 30+ realistic Indian colleges
-5. Run `npx prisma db seed` and verify records in Prisma Studio
+Verify the college listing/search feature in the browser and then move to the
+college detail feature.
 
 ## Completed
 
@@ -27,19 +23,30 @@ Write the Prisma schema, run the first migration, and seed the database:
 - [x] `prisma/seed.ts` script written to populate 30+ colleges with relationships
 - [x] `package.json` updated with Prisma seed command using `tsx`
 - [x] Fixed Prisma Client initialization error in `seed.ts` to correctly use the `pg` driver adapter
+- [x] Added `GET /api/colleges` with Zod query validation, Prisma filtering, sorting, offset pagination, and featured-result support
+- [x] Added homepage hero search with DB/API-backed featured colleges streamed behind `Suspense`
+- [x] Added `/colleges` listing with debounced search, filters, URL state, numbered pagination, and infinite-scroll pagination mode
+- [x] Added route loading/error states and card skeletons for dynamic data sections
+- [x] Configured dark-only UI tokens in `app/globals.css` and updated the fixed navbar/app shell
+- [x] Ran `npx tsc --noEmit` successfully after the Suspense split
+- [x] Fixed "Connection terminated" error on `/api/colleges`: corrected `prisma/schema.prisma` generator output path (`../generated/prisma`), tuned pg Pool timeouts for Vercel Prisma Postgres (connectionTimeout 20 s, idleTimeout 10 s, max 5), added pool error listener, re-ran `prisma generate`
+- [x] Implemented search input fetching using TanStack Query client-side hooks
+- [x] Implemented search debounce caching to minimize API calls
+- [x] Made `/colleges` explorer search input non-blocking by keeping keystrokes local, committing the query after a single debounce, and transitioning result/URL updates
+- [x] Fixed React compiler ref-access warning by creating the debounced explorer search callback inside an effect instead of during render
+- [x] Added a floating go-up button to the `/colleges` explorer that appears after scrolling down and smoothly returns users to the top
+- [x] Configured React Query Devtools in `providers.tsx`
 
 ## In Progress
 
-- [ ] Run `npx prisma migrate dev --name init` and seed (Currently blocked: `DATABASE_URL` in `.env` is unreachable)
+- [ ] Browser smoke test the listing flow against the active local database
+- [ ] Initialize shadcn/ui when `ui.shadcn.com` is reachable from the environment
 
 ## Next Up
 
-1. **Database** — Fix PostgreSQL connection, run migration, and seed
-2. **Foundation** — Install shadcn/ui, configure CSS tokens in `globals.css`, set up `lib/db.ts`
-3. **Feature 1: Listing** — `GET /api/colleges`, `app/colleges/page.tsx` with search + filters
-4. **Feature 2: Detail** — `GET /api/colleges/[slug]`, `app/colleges/[slug]/page.tsx` with tabs
-5. **Feature 3: Compare** — `GET /api/compare`, `app/compare/page.tsx` with compare table
-6. **Polish** — Homepage hero, navbar, footer, responsive pass, Vercel deployment
+1. **Feature 2: Detail** - `GET /api/colleges/[slug]`, `app/colleges/[slug]/page.tsx` with tabs
+2. **Feature 3: Compare** - `GET /api/compare`, `app/compare/page.tsx` with compare table
+3. **Polish** - footer, responsive browser pass, shadcn/ui regeneration when network allows, Vercel deployment
 
 ## Resolved Decisions
 
@@ -50,27 +57,29 @@ Write the Prisma schema, run the first migration, and seed the database:
 | `topRecruiters` storage | **JSON string** on `Placement` | Not queryable but display-only for MVP; no join table overhead needed |
 | Review authorship | **`authorName` plain string** | No auth in MVP scope; add `userId` FK when Clerk/NextAuth lands |
 | Compare persistence | **Query-time join, URL state** | No `SavedComparison` table; selection lives in URL `?compare=id1,id2` |
-| Search approach | **Prisma `contains` + `mode: 'insensitive'`** | Simple, correct, fast enough for ~30 seed records |
+| Search approach | **Prisma `contains` + `mode: 'insensitive'`** | Simple, correct, fast enough for seed records |
 | Pagination type | **Offset-based** (`skip`/`take`) | Simpler to combine with filters than cursor-based |
 | Image strategy | **Placeholder URLs in seed** | Use `picsum.photos` or similar until real assets exist |
-| Package figure storage | **Full rupees as `Int`** | e.g. `2500000` = ₹25 LPA; avoids Float rounding; display divides by `100_000` |
+| Package figure storage | **Full rupees as `Int`** | e.g. `2500000` = Rs. 25 LPA; avoids Float rounding; display divides by `100_000` |
+| Listing data loading | **Static shell + Suspense-wrapped dynamic sections** | Prevents homepage/listing shells from blocking on API data |
 
 ## Architecture Decisions
 
-- **Next.js App Router** — Server Components for zero-bundle data fetching, Suspense/streaming, `loading.tsx` per segment
-- **TailwindCSS v4** — Uses `@import "tailwindcss"` (no `tailwind.config.js`); all colors via CSS custom properties
-- **Prisma v7** — Requires driver adapter for direct DB connection; see `prisma-upgrade-v7` skill for breaking changes
-- **TanStack Query v5** — Client-side only; server components fetch directly; `useQuery` for search/filter/compare state
-- **No auth in MVP** — All API routes are public read-only; mutation endpoints gated by `NODE_ENV` checks
-- **Dark-only UI** — Academic-practical navy + amber theme; full token system in `ui-context.md`
-- **`onDelete: Cascade`** — All child models (Course, Placement, Review) cascade-delete when parent College is deleted
+- **Next.js App Router** - Server Components for zero-bundle data fetching, Suspense/streaming, `loading.tsx` per segment
+- **TailwindCSS v4** - Uses `@import "tailwindcss"` (no `tailwind.config.js`); all colors via CSS custom properties
+- **Prisma v7** - Requires driver adapter for direct DB connection; see `prisma-upgrade-v7` skill for breaking changes
+- **TanStack Query v5** - Client-side interactivity; server components fetch initial data through API routes
+- **No auth in MVP** - All API routes are public read-only; mutation endpoints gated by `NODE_ENV` checks
+- **Dark-only UI** - Academic-practical navy + amber theme; full token system in `ui-context.md`
+- **`onDelete: Cascade`** - All child models (Course, Placement, Review) cascade-delete when parent College is deleted
 
 ## Open Questions
 
-- **Database Connection**: The `DATABASE_URL` in `.env` (`postgres://...db.prisma.io:5432...`) is timing out or unreachable. Do we need to provision a new Prisma Postgres instance using the `prisma-postgres-setup` skill, or switch to a local PostgreSQL instance?
+- **shadcn CLI**: `npx --yes shadcn@latest init -d` reached npm but timed out when fetching `https://ui.shadcn.com/init...`. Generated `components/ui/*` files are still blocked until that endpoint is reachable.
+- **Browser verification**: A previous `next dev` process was already running on port 3000; smoke testing still needs to be completed against the active process/database.
 
 ## Session Notes
 
-- Confirmed data model: 4 tables — `College`, `Course`, `Placement`, `Review`
+- Confirmed data model: 4 tables - `College`, `Course`, `Placement`, `Review`
 - `prisma/schema.prisma` and `prisma/seed.ts` are written and ready.
-- Migration failed due to DB connection timeout. Waiting for valid `DATABASE_URL`.
+- Feature 1 API and UI are implemented with Suspense boundaries separating static layout from dynamic college data.
