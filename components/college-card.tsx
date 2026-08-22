@@ -16,9 +16,8 @@ export function CollegeCard({ college }: CollegeCardProps) {
         <CompareCheckbox collegeId={college.id} collegeName={college.name} />
       </div>
       <Link
-        href={`/colleges/${college.slug}`}
-        className="grid h-full grid-cols-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) sm:grid-cols-[180px_1fr] lg:grid-cols-1"
-      >
+        href={`/college/${college.id}/${college.slug}`}
+        className="grid h-full grid-cols-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) sm:grid-cols-[180px_1fr] lg:grid-cols-1">
         <div className="relative min-h-44 overflow-hidden bg-[var(--bg-surface-raised)] sm:min-h-full lg:min-h-44">
           {college.imageUrl ? (
             <Image
@@ -50,7 +49,10 @@ export function CollegeCard({ college }: CollegeCardProps) {
               </span>
             </div>
             <p className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-              <MapPin aria-hidden="true" className="h-4 w-4 text-[var(--accent-secondary)]" />
+              <MapPin
+                aria-hidden="true"
+                className="h-4 w-4 text-[var(--accent-secondary)]"
+              />
               {college.location}
             </p>
             <p className="line-clamp-2 text-sm leading-6 text-[var(--text-muted)]">
