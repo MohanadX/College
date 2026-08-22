@@ -40,17 +40,23 @@ college detail feature.
 - [x] Ran `npx tsc --noEmit` successfully after resolving the current issue queue
 - [x] Fixed `SERVER_URL=localhost:3000` handling by normalizing bare host values to `http://localhost:3000` before constructing server-side fetch URLs
 - [x] Ran `npx tsc --noEmit` successfully after the `SERVER_URL` normalization fix
+- [x] Resolved compare issue queue: moved compare-list persistence to localStorage via `useSyncExternalStore` and made the compare loading skeleton match the real table layout
+- [x] Ran `npx tsc --noEmit` successfully after the compare fixes
+- [x] Resolved compare follow-up issues: split retrieval retry errors from invalid selection cleanup, added focus styling to compare checkboxes, and corrected compare persistence tracking
+- [x] Ran `npx tsc --noEmit` successfully after the compare follow-up fixes
+- [x] Fixed compare matrix background refetch errors to keep cached comparison data visible with inline retry state
+- [x] Ran `npx tsc --noEmit` successfully after the compare matrix refetch error fix
 
 ## In Progress
 
 - [ ] Browser smoke test the listing flow against the active local database
+- [ ] Browser smoke test the compare selection and table loading flow
 - [ ] Initialize shadcn/ui when `ui.shadcn.com` is reachable from the environment
 
 ## Next Up
 
 1. **Feature 2: Detail** - `GET /api/colleges/[slug]`, `app/colleges/[slug]/page.tsx` with tabs
-2. **Feature 3: Compare** - `GET /api/compare`, `app/compare/page.tsx` with compare table
-3. **Polish** - footer, responsive browser pass, shadcn/ui regeneration when network allows, Vercel deployment
+2. **Polish** - footer, responsive browser pass, shadcn/ui regeneration when network allows, Vercel deployment
 
 ## Resolved Decisions
 
@@ -60,7 +66,7 @@ college detail feature.
 | `fees` column | **Single `Int` column** on `College` | MVP simplicity; revisit as `feesMin`/`feesMax` when range filters are needed |
 | `topRecruiters` storage | **JSON string** on `Placement` | Not queryable but display-only for MVP; no join table overhead needed |
 | Review authorship | **`authorName` plain string** | No auth in MVP scope; add `userId` FK when Clerk/NextAuth lands |
-| Compare persistence | **Query-time join, URL state** | No `SavedComparison` table; selection lives in URL `?compare=id1,id2` |
+| Compare persistence | **Query-time join, localStorage state** | No `SavedComparison` table; selection persists locally across listing and compare views |
 | Search approach | **Prisma `contains` + `mode: 'insensitive'`** | Simple, correct, fast enough for seed records |
 | Pagination type | **Offset-based** (`skip`/`take`) | Simpler to combine with filters than cursor-based |
 | Image strategy | **Placeholder URLs in seed** | Use `picsum.photos` or similar until real assets exist |

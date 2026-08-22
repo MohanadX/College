@@ -82,6 +82,25 @@ export async function fetchColleges(
   return response.json() as Promise<CollegeListResponse>;
 }
 
+export async function fetchCollegesByIds(
+  ids: string[],
+  signal: AbortSignal,
+): Promise<CollegeListResponse> {
+  const params = new URLSearchParams();
+  params.set("ids", ids.join(","));
+  params.set("limit", String(ids.length));
+
+  const response = await fetch(`/api/colleges?${params.toString()}`, {
+    signal,
+  });
+
+  if (!response.ok) {
+    throw new Error("Unable to load selected colleges");
+  }
+
+  return response.json() as Promise<CollegeListResponse>;
+}
+
 export function formatFees(value: number): string {
   if (value >= 100000) {
     return `Rs. ${(value / 100000).toFixed(value % 100000 === 0 ? 0 : 1)}L`;

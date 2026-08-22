@@ -39,8 +39,13 @@ export async function GET(request: NextRequest) {
   }
 
   const query = parsed.data;
-  const limit = query.featured ? Math.min(query.limit, 6) : query.limit;
-  const page = query.featured ? 1 : query.page;
+  const hasIdFilter = Boolean(query.ids?.length);
+  const limit = hasIdFilter
+    ? query.ids?.length ?? query.limit
+    : query.featured
+      ? Math.min(query.limit, 6)
+      : query.limit;
+  const page = hasIdFilter || query.featured ? 1 : query.page;
   const skip = (page - 1) * limit;
 
   const where = buildCollegeWhere(query);
@@ -103,6 +108,9 @@ function buildCollegeWhere(query: CollegeQuery): Prisma.CollegeWhereInput {
   }
 
   if (query.type) filters.push({ type: query.type });
+  if (query.ids?.length) {
+    filters.push({ id: { in: query.ids } });
+  }
   if (query.minRating !== undefined) {
     filters.push({ rating: { gte: query.minRating } });
   }
