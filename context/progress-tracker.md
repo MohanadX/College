@@ -44,6 +44,8 @@ college detail feature.
 - [x] Ran `npx tsc --noEmit` successfully after the compare fixes
 - [x] Resolved compare follow-up issues: split retrieval retry errors from invalid selection cleanup, added focus styling to compare checkboxes, and corrected compare persistence tracking
 - [x] Ran `npx tsc --noEmit` successfully after the compare follow-up fixes
+- [x] Fixed compare matrix background refetch errors to keep cached comparison data visible with inline retry state
+- [x] Ran `npx tsc --noEmit` successfully after the compare matrix refetch error fix
 
 ## In Progress
 

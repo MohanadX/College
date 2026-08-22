@@ -57,8 +57,9 @@ export function CompareMatrix() {
     staleTime: 10 * 60 * 1000,
   });
 
+  const comparisonResponse = query.data as CollegeListResponse | undefined;
   const colleges =
-    (query.data as CollegeListResponse)?.data
+    comparisonResponse?.data
       .filter((college) => selectedIds.includes(college.id))
       .sort(
         (left, right) =>
@@ -72,7 +73,7 @@ export function CompareMatrix() {
     );
   }
 
-  if (query.isError) {
+  if (query.isError && !query.data) {
     return (
       <CompareRetrievalError
         isRetrying={query.isFetching}
@@ -104,6 +105,13 @@ export function CompareMatrix() {
           Clear comparison
         </button>
       </div>
+
+      {query.isError ? (
+        <CompareRefetchError
+          isRetrying={query.isFetching}
+          onRetry={() => void query.refetch()}
+        />
+      ) : null}
 
       <div className="overflow-x-auto rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)]">
         <div
@@ -207,6 +215,47 @@ function CompareMatrixSkeleton({ columnCount }: { columnCount: number }) {
             </div>
           ))}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function CompareRefetchError({
+  isRetrying,
+  onRetry,
+}: {
+  isRetrying: boolean;
+  onRetry: () => void;
+}) {
+  return (
+    <div className="rounded-lg border border-[var(--state-error)] bg-[color-mix(in_srgb,var(--state-error)_10%,transparent)] p-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex gap-3">
+          <AlertCircle
+            aria-hidden="true"
+            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--state-error)]"
+          />
+          <div>
+            <p className="text-sm font-semibold text-[var(--text-primary)]">
+              Could not refresh comparison details
+            </p>
+            <p className="mt-1 text-sm leading-6 text-[var(--text-secondary)]">
+              Showing the last loaded comparison. Retry to check for updated
+              details.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onRetry}
+          disabled={isRetrying}
+          className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-md border border-[var(--border-default)] px-4 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--state-error)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] disabled:cursor-not-allowed disabled:opacity-70">
+          <RefreshCw
+            aria-hidden="true"
+            className={`h-4 w-4 ${isRetrying ? "animate-spin" : ""}`}
+          />
+          {isRetrying ? "Retrying" : "Retry"}
+        </button>
       </div>
     </div>
   );
