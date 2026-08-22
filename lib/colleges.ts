@@ -37,7 +37,7 @@ export type CollegePlacement = {
   medianPackage: number;
   placementRate: number;
   year: number;
-  topRecruiters: string;
+  topRecruiters: string[];
 } | null;
 
 export type CollegeReview = {

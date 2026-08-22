@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function CollegeDetailLoading() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="space-y-6 animate-pulse">
+      <div className="space-y-6">
         <Skeleton className="h-48 w-full rounded-xl" />
         <Skeleton className="h-12 w-3/4 rounded-lg" />
         <Skeleton className="h-8 w-1/2 rounded-lg" />

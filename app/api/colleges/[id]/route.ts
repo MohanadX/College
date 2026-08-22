@@ -82,6 +82,32 @@ export async function GET(
       );
     }
 
+    // Deserialize and validate topRecruiters
+    if (college.placement) {
+      let topRecruiters: string[] = [];
+
+      if (college.placement.topRecruiters) {
+        try {
+          const parsed = JSON.parse(college.placement.topRecruiters);
+          if (Array.isArray(parsed) && parsed.every(item => typeof item === 'string')) {
+            topRecruiters = parsed;
+          }
+        } catch {
+          // Invalid JSON, use empty array
+        }
+      }
+
+      return NextResponse.json({
+        data: {
+          ...college,
+          placement: {
+            ...college.placement,
+            topRecruiters,
+          },
+        },
+      });
+    }
+
     return NextResponse.json({ data: college });
   } catch (error) {
     console.error(error);

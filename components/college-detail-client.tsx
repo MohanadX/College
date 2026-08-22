@@ -354,9 +354,15 @@ function CoursesTab({ courses }: { courses: CollegeDetail["courses"] }) {
 
   const levelOrder = ["UG", "PG", "PhD", "Diploma"];
 
+  // Collect all levels: known levels first, then any remaining
+  const allLevels = [
+    ...levelOrder,
+    ...Object.keys(coursesByLevel).filter(level => !levelOrder.includes(level))
+  ];
+
   return (
     <div className="space-y-8">
-      {levelOrder.map((level) => {
+      {allLevels.map((level) => {
         const levelCourses = coursesByLevel[level];
         if (!levelCourses) return null;
 
@@ -436,9 +442,7 @@ function PlacementsTab({
     );
   }
 
-  const topRecruiters = placement.topRecruiters
-    ? JSON.parse(placement.topRecruiters)
-    : [];
+  const topRecruiters = placement.topRecruiters ?? [];
 
   return (
     <div className="space-y-8">
@@ -543,7 +547,7 @@ function ReviewsTab({
 }) {
   return (
     <div className="space-y-8">
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid gap-4 sm:grid-cols-2">
         <ReviewSummaryCard
           label="Overall Rating"
           value={rating.toFixed(1)}
@@ -552,14 +556,6 @@ function ReviewsTab({
         <ReviewSummaryCard
           label="Total Reviews"
           value={reviewCount.toLocaleString("en-IN")}
-        />
-        <ReviewSummaryCard
-          label="5 Star"
-          value={`${Math.round(rating * 20)}%`}
-        />
-        <ReviewSummaryCard
-          label="Verified"
-          value={`${Math.min(100, reviewCount > 0 ? 80 : 0)}%`}
         />
       </section>
 
@@ -643,6 +639,7 @@ function ReviewCard({ review }: { review: CollegeDetail["reviews"][0] }) {
                 year: "numeric",
                 month: "long",
                 day: "numeric",
+                timeZone: "Asia/Kolkata",
               })}
             </p>
           </div>
