@@ -4,12 +4,12 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-**Feature 1: Listing and Search** (implemented) -> next: detail page
+**Assessment MVP complete** -> final documentation/submission handoff
 
 ## Current Goal
 
-Verify the college listing/search feature in the browser and then move to the
-college detail feature.
+Prepare the completed project for submission by keeping the README, Loom talking
+points, validation status, and project context up to date.
 
 ## Completed
 
@@ -50,17 +50,20 @@ college detail feature.
 - [x] Ran `npx tsc --noEmit` successfully after the college detail color fix
 - [x] Improved college detail inactive tab contrast with raised dark surfaces, brighter text, blue hover, and amber active state
 - [x] Ran `npx tsc --noEmit` successfully after the tab contrast adjustment
+- [x] Replaced the default Next.js README with a project-specific assessment README covering requirements, architecture, decisions, edge cases, tradeoffs, local setup, and Loom video outline
+- [x] Ran `npx tsc --noEmit` successfully after the README/progress tracker update
+- [x] Aligned tracker phase, current goal, and next steps with the completed assessment handoff; re-ran `npx tsc --noEmit` successfully
 
 ## In Progress
 
-- [ ] Browser smoke test the listing flow against the active local database
-- [ ] Browser smoke test the compare selection and table loading flow
-- [ ] Initialize shadcn/ui when `ui.shadcn.com` is reachable from the environment
+- [x] Browser smoke test the listing flow against the active local database
+- [x] Browser smoke test the compare selection and table loading flow
+- [x] Initialize shadcn/ui when `ui.shadcn.com` is reachable from the environment
 
 ## Next Up
 
-1. **Feature 2: Detail** - `GET /api/colleges/[slug]`, `app/colleges/[slug]/page.tsx` with tabs
-2. **Polish** - footer, responsive browser pass, shadcn/ui regeneration when network allows, Vercel deployment
+1. **Submission** - add the live URL, GitHub repository URL, and Loom link to the assessment form
+2. **Production follow-up** - add list virtualization, auth-backed saved items, real data ingestion, rate limiting, and observability if the MVP moves beyond assessment scope
 
 ## Resolved Decisions
 
