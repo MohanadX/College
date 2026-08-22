@@ -46,6 +46,10 @@ college detail feature.
 - [x] Ran `npx tsc --noEmit` successfully after the compare follow-up fixes
 - [x] Fixed compare matrix background refetch errors to keep cached comparison data visible with inline retry state
 - [x] Ran `npx tsc --noEmit` successfully after the compare matrix refetch error fix
+- [x] Tuned college detail tab list and hero badge colors to use the dark platform token palette
+- [x] Ran `npx tsc --noEmit` successfully after the college detail color fix
+- [x] Improved college detail inactive tab contrast with raised dark surfaces, brighter text, blue hover, and amber active state
+- [x] Ran `npx tsc --noEmit` successfully after the tab contrast adjustment
 
 ## In Progress
 

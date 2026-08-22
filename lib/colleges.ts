@@ -20,6 +20,61 @@ export type CollegeListItem = {
   } | null;
 };
 
+export type CollegeCourse = {
+  id: string;
+  name: string;
+  level: string;
+  duration: string;
+  fees: number;
+  seats: number | null;
+  eligibility: string | null;
+};
+
+export type CollegePlacement = {
+  id: string;
+  avgPackage: number;
+  highestPackage: number;
+  medianPackage: number;
+  placementRate: number;
+  year: number;
+  topRecruiters: string[];
+} | null;
+
+export type CollegeReview = {
+  id: string;
+  authorName: string;
+  rating: number;
+  title: string;
+  body: string;
+  batch: string | null;
+  createdAt: string;
+};
+
+export type CollegeDetail = {
+  id: string;
+  slug: string;
+  name: string;
+  location: string;
+  city: string;
+  state: string;
+  country: string;
+  type: string;
+  fees: number;
+  rating: number;
+  reviewCount: number;
+  established: number | null;
+  description: string;
+  imageUrl: string | null;
+  website: string | null;
+  courses: CollegeCourse[];
+  placement: CollegePlacement;
+  reviews: CollegeReview[];
+};
+
+export type CollegeDetailResponse = {
+  data: CollegeDetail;
+};
+
 export type CollegeListMeta = {
   total: number;
   page: number;
@@ -111,4 +166,20 @@ export function formatFees(value: number): string {
 
 export function formatPackage(value: number): string {
   return `${(value / 100000).toFixed(value % 100000 === 0 ? 0 : 1)} LPA`;
+}
+
+export async function fetchCollegeById(
+  id: string,
+  signal: AbortSignal,
+): Promise<CollegeDetailResponse> {
+  const response = await fetch(`/api/colleges/${id}`, { signal });
+
+  if (!response.ok) {
+    if (response.status === 404) {
+      throw new Error("College not found");
+    }
+    throw new Error("Unable to load college");
+  }
+
+  return response.json() as Promise<CollegeDetailResponse>;
 }
