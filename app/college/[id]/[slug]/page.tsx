@@ -20,7 +20,7 @@ async function fetchCollege(id: string): Promise<CollegeDetail | null> {
     throw new Error(`Failed to fetch college: ${response.status}`);
   }
 
-  const result = await response.json() as CollegeDetailResponse;
+  const result = (await response.json()) as CollegeDetailResponse;
   return result.data;
 }
 

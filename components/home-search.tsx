@@ -142,7 +142,7 @@ export function HomeSearch() {
               {colleges.map((college: CollegeSearchResult) => (
                 <li key={college.id}>
                   <Link
-                    href={`/colleges/${college.slug}`}
+                    href={`/college/${college.slug}`}
                     onClick={() => setIsOpen(false)}
                     className="flex items-center gap-3 px-4 py-3 hover:bg-[var(--bg-hover)] transition-colors">
                     {college.imageUrl ? (
